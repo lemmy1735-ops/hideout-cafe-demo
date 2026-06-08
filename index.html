@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hideout Cafe — Edinburgh Old Town</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── BRAND VARIABLES ── */
+    :root {
+      --mustard: #F4C430;
+      --mustard-dark: #dbab20;
+      --charcoal: #222222;
+      --charcoal-light: #2d2d2d;
+      --cream: #FAF6EE;
+      --cream-dark: #F1EAE0;
+      --white: #FFFFFF;
+      --font-heading: 'Oswald', sans-serif;
+      --font-body: 'Poppins', sans-serif;
+    }
+
+    /* ── RESET & BASE STYLES ── */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: var(--font-body);
+      background-color: var(--cream);
+      color: var(--charcoal);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    ul {
+      list-style: none;
+    }
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ── GLOBAL UTILITIES ── */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    .btn {
+      display: inline-block;
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.8rem 2rem;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .btn-mustard {
+      background-color: var(--mustard);
+      color: var(--charcoal);
+    }
+    .btn-mustard:hover {
+      background-color: var(--charcoal);
+      color: var(--mustard);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      border-color: var(--mustard);
+      color: var(--mustard);
+      background: transparent;
+    }
+    .btn-outline:hover {
+      background-color: var(--mustard);
+      color: var(--charcoal);
+      transform: translateY(-2px);
+    }
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+    .badge {
+      display: inline-block;
+      font-family: var(--font-heading);
+      text-transform: uppercase;
+      background-color: var(--mustard);
+      color: var(--charcoal);
+      padding: 0.3rem 0.8rem;
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+
+    /* ── NAVIGATION ── */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: rgba(34, 34, 34, 0.95);
+      backdrop-filter: blur(5px);
+      z-index: 1000;
+      border-bottom: 2px solid var(--mustard);
+    }
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+    }
+    .logo {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--mustard);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .logo span {
+      font-size: 1.2rem;
+      color: var(--white);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+    }
+    .nav-links a {
+      font-family: var(--font-heading);
+      text-transform: uppercase;
+      font-size: 1.1rem;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      transition: color 0.2s ease;
+      position: relative;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--mustard);
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      transform: scaleX(0);
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background-color: var(--mustard);
+      transform-origin: bottom right;
+      transition: transform 0.25s ease-out;
+    }
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+      transform-origin: bottom left;
+    }
+
+    /* ── HERO SECTION ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(rgba(34, 34, 34, 0.75), rgba(34, 34, 34, 0.85)), 
+                  url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      color: var(--white);
+      padding-top: 80px;
+      position: relative;
+    }
+    .hero-content {
+      max-width: 700px;
+      position: relative;
+      z-index: 2;
+    }
+    .hero h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(3.5rem, 8vw, 6rem);
+      text-transform: uppercase;
+      line-height: 0.95;
+      color: var(--mustard);
+      margin-bottom: 1.5rem;
+      text-shadow: 3px 3px 0px var(--charcoal);
+    }
+    .hero p {
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      font-weight: 300;
+      margin-bottom: 2.5rem;
+      color: var(--cream);
+      max-width: 600px;
+    }
+    /* Vinyl Record Overlay Motif */
+    .hero::after {
+      content: '▼';
+      font-size: 2rem;
+      color: var(--mustard);
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: bounce 2s infinite;
+    }
+    .vinyl-motif {
+      position: absolute;
+      right: -10%;
+      top: 50%;
+      transform: translateY(-50%) rotate(0deg);
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, #111 10%, #222 11%, #111 20%, #222 21%, #111 30%, #222 31%, #111 40%, var(--mustard) 41%, var(--mustard) 45%, #111 46%);
+      border-radius: 50%;
+      opacity: 0.15;
+      pointer-events: none;
+      animation: spin 20s linear infinite;
+      display: none; /* Shown on desktop only */
+    }
+
+    /* ── ABOUT SECTION ── */
+    .about {
+      padding: 8rem 0;
+      background-color: var(--cream);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-text {
+      padding-right: 0;
+    }
+    .about-text p {
+      font-size: 1.15rem;
+      margin-bottom: 1.5rem;
+      color: var(--charcoal-light);
+    }
+    .about-images {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      position: relative;
+    }
+    .about-img-wrapper {
+      border: 3px solid var(--charcoal);
+      box-shadow: 8px 8px 0px var(--mustard);
+      overflow: hidden;
+    }
+    .about-images img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .about-img-wrapper:hover img {
+      transform: scale(1.05) rotate(1deg);
+    }
+    .music-quote {
+      grid-column: span 2;
+      background-color: var(--charcoal);
+      color: var(--mustard);
+      padding: 1.5rem;
+      font-family: var(--font-heading);
+      text-transform: uppercase;
+      font-size: 1.3rem;
+      letter-spacing: 0.05em;
+      border-left: 5px solid var(--mustard);
+      margin-top: 1rem;
+    }
+
+    /* ── MENU SECTION ── */
+    .menu-section {
+      padding: 8rem 0;
+      background-color: var(--charcoal);
+      color: var(--white);
+      position: relative;
+    }
+    .menu-section .section-title {
+      color: var(--mustard);
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3.5rem;
+    }
+    .menu-category {
+      background-color: var(--charcoal-light);
+      padding: 2.5rem;
+      border: 2px dashed rgba(244, 196, 48, 0.3);
+      position: relative;
+    }
+    .menu-category-title {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      text-transform: uppercase;
+      color: var(--mustard);
+      margin-bottom: 2rem;
+      border-bottom: 2px solid var(--mustard);
+      padding-bottom: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .menu-item {
+      margin-bottom: 1.8rem;
+    }
+    .menu-item:last-child {
+      margin-bottom: 0;
+    }
+    .menu-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+    }
+    .menu-item-name {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .menu-item-dots {
+      flex-grow: 1;
+      border-bottom: 2px dotted rgba(255, 255, 255, 0.15);
+    }
+    .menu-item-price {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      color: var(--mustard);
+    }
+    .menu-item-desc {
+      font-size: 0.95rem;
+      color: #b3b3b3;
+      margin-top: 0.3rem;
+      font-weight: 300;
+    }
+
+    /* ── CONTACT & FOOTER ── */
+    footer {
+      background-color: var(--cream-dark);
+      color: var(--charcoal);
+      padding: 6rem 0 3rem 0;
+      border-top: 4px solid var(--charcoal);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4rem;
+      margin-bottom: 5rem;
+    }
+    .footer-info h3 {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+    .footer-info h3::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 30px;
+      background-color: var(--mustard);
+      position: absolute;
+      top: -5px;
+      left: -10px;
+      z-index: -1;
+      opacity: 0.7;
+    }
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+    }
+    .info-icon {
+      font-size: 1.3rem;
+      color: var(--mustard-dark);
+      background: var(--charcoal);
+      padding: 0.2rem 0.5rem;
+      font-weight: bold;
+      border-radius: 3px;
+    }
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      max-width: 300px;
+      margin-bottom: 0.5rem;
+      border-bottom: 1px dashed rgba(34, 34, 34, 0.15);
+      padding-bottom: 0.2rem;
+    }
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .social-btn {
+      background-color: var(--charcoal);
+      color: var(--mustard);
+      padding: 0.5rem 1.5rem;
+      font-family: var(--font-heading);
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      transition: all 0.3s ease;
+    }
+    .social-btn:hover {
+      background-color: var(--mustard);
+      color: var(--charcoal);
+      transform: translateY(-3px);
+      box-shadow: 4px 4px 0 var(--charcoal);
+    }
+    .map-container {
+      border: 4px solid var(--charcoal);
+      box-shadow: 10px 10px 0 var(--mustard);
+      overflow: hidden;
+      height: 350px;
+    }
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(34, 34, 34, 0.1);
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes spin {
+      100% { transform: translateY(-50%) rotate(360deg); }
+    }
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+      40% { transform: translateX(-50%) translateY(-10px); }
+      60% { transform: translateX(-50%) translateY(-5px); }
+    }
+
+    /* ── RESPONSIVE MEDIA QUERIES ── */
+    @media (min-width: 768px) {
+      .about-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .menu-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1.2fr;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .vinyl-motif {
+        display: block;
+      }
+      .about-text {
+        padding-right: 3rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header .container {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .nav-links {
+        gap: 1.5rem;
+      }
+      .hero {
+        text-align: center;
+      }
+      .hero-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .music-quote {
+        grid-column: span 2;
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <header>
+    <div class="container">
+      <a href="#" class="logo">HIDEOUT <span>● CAFE</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="vinyl-motif"></div>
+    <div class="container">
+      <div class="hero-content">
+        <span class="badge">Edinburgh Old Town</span>
+        <h1>Your Old Town Hideaway</h1>
+        <p>A safe haven for specialty coffee seekers, analog sound lovers, and pastry enthusiasts hidden right off the bustling Royal Mile.</p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn btn-mustard">View Today's Bakes</a>
+          <a href="#contact" class="btn btn-outline" style="margin-left: 10px;">Find Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT US SECTION -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <span class="badge">The Vibe</span>
+          <h2 class="section-title">Good Coffee.<br>Great Music.</h2>
+          <p>Played exclusively on old-school cassette tapes and classic vinyl. We built Hideout Cafe to be a deliberate, warm, and cozy escape from the stone-paved rush of modern Edinburgh.</p>
+          <p>Under the watchful eyes of our iconic David Bowie mural, pull up a vintage chair, tune out the noise, and enjoy meticulously sourced specialty coffee brewed exactly the way it should be.</p>
+        </div>
+        <div class="about-images">
+          <div class="about-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?q=80&w=600&auto=format&fit=crop" alt="Pouring fresh specialty filter coffee" />
+          </div>
+          <div class="about-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=600&auto=format&fit=crop" alt="Vintage retro aesthetic and records" />
+          </div>
+          <div class="music-quote">
+            "A quiet escape right off the Royal Mile at 5 Upper Bow."
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MINI DAILY MENU SECTION -->
+  <section class="menu-section" id="menu">
+    <div class="container">
+      <h2 class="section-title">On The Reels Today</h2>
+      <div class="menu-grid">
+        
+        <!-- Category 1: Signatures -->
+        <div class="menu-category">
+          <h3 class="menu-category-title">Signature Smoothies <span>⚡</span></h3>
+          
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <span class="menu-item-name">The Prince</span>
+              <span class="menu-item-dots"></span>
+              <span class="menu-item-price">£5.20</span>
+            </div>
+            <p class="menu-item-desc">Forest berries, almond milk, fresh mint, and organic honey.</p>
+          </div>
+
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <span class="menu-item-name">Pink Floyd</span>
+              <span class="menu-item-dots"></span>
+              <span class="menu-item-price">£5.40</span>
+            </div>
+            <p class="menu-item-desc">Sweet dark cherries, mango, crisp apple juice, and sharp rhubarb.</p>
+          </div>
+        </div>
+
+        <!-- Category 2: Brews & Bites -->
+        <div class="menu-category">
+          <h3 class="menu-category-title">Bites &amp; Brews <span>☕</span></h3>
+          
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <span class="menu-item-name">Artisan Sourdough Toasties</span>
+              <span class="menu-item-dots"></span>
+              <span class="menu-item-price">from £6.50</span>
+            </div>
+            <p class="menu-item-desc">Locally baked sourdough packed with premium, changing seasonal fillings.</p>
+          </div>
+
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <span class="menu-item-name">Fresh Vegan Wraps</span>
+              <span class="menu-item-dots"></span>
+              <span class="menu-item-price">£5.80</span>
+            </div>
+            <p class="menu-item-desc">Housemade hummus, roasted Mediterranean vegetables, and vibrant greens.</p>
+          </div>
+
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <span class="menu-item-name">Specialty Flat White / Filter</span>
+              <span class="menu-item-dots"></span>
+              <span class="menu-item-price">from £3.20</span>
+            </div>
+            <p class="menu-item-desc">Rotating single-origin beans sourced from micro-roasters, pulled perfectly.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT & FOOTER SECTION -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <!-- Left Side: Text Details -->
+        <div class="footer-info">
+          <h3>Drop By The Hideout</h3>
+          
+          <div class="info-row">
+            <span class="info-icon">📍</span>
+            <div>
+              <p><strong>Hideout Cafe</strong></p>
+              <p>5 Upper Bow, Edinburgh, EH1 2JN</p>
+              <p style="font-size: 0.9rem; color: #555; margin-top: 0.2rem;">(Right off the Royal Mile step-path)</p>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <span class="info-icon">🕒</span>
+            <div>
+              <p><strong>Opening Hours</strong></p>
+              <ul class="hours-list" style="margin-top: 0.5rem;">
+                <li><span>Monday – Sunday</span> <strong>8:00 AM – 6:00 PM</strong></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="social-links">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn">Instagram</a>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-btn">Facebook</a>
+          </div>
+        </div>
+
+        <!-- Right Side: Interactive Map Placeholder -->
+        <div class="footer-map">
+          <div class="map-container">
+            <!-- Leaflet/Google Map Embed targeting 5 Upper Bow, Edinburgh -->
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2233.9189912762283!2d-3.1956108232230155!3d55.94911131920803!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4887c7900b957675%3A0x6b4ef8d6139be6bb!2s5%20Upper%20Bow%2C%20Edinburgh%20EH1%202JN!5e0!3m2!1sen!2suk!4v1710000000000!5m2!1sen!2suk" 
+              allowfullscreen="" 
+              loading="lazy" 
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Hideout Cafe Edinburgh. Built with Analog Passion.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
